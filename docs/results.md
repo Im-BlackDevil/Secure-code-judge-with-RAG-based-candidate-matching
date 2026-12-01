@@ -95,3 +95,28 @@ Limits under test: 128 MB memory with no swap, 0.5 CPU, 50 PIDs, no network, rea
 ### Duplicate Enqueue Test
 - | Duplicate enqueue (same jobId twice) | second add ignored | both adds returned `submission-999999`; 1 job waiting; stored payload = first add | n/a |
 - Scope of the dedupe test: scratch queue (`dedupe-test`), script `scripts/dedupeTest.ts`. It verifies BullMQ's jobId idempotency. It does not prevent two separate user submissions of the same code (different rows, different ids); that would need a client idempotency key. Not built.
+
+
+## Load test: burst of 50 simultaneous submissions
+
+**Setup:** <laptop Lenovo Yoga Slim 7 14IMH9, Intel Core Ultra 7 155H, 16 cores, 32GB>; Docker Desktop (WSL2); API, execution worker and Redis (container) on the same machine; Postgres on Supabase (<Asia>), pool max 5 per process; each sandbox container capped at 0.5 CPUse / 128 MB; problem 1 (sum of two numbers); client polls every 250 ms; rate limit raised to 1000/min for the test. **One run per setting (n = 1)** <update if repeated>.
+
+| Worker concurrency | Wall time | Throughput | Peak queue waiting* | Enqueue p50 / p95 | Verdict p50 / p95 | Accepted |
+|         1          |   28.6 s  |    1.75/s  |         49          |   1383 / 1684 ms  |  12862 / 27929 ms |   50/50  |
+|         2          |   13.3 s  |    3.76/s  |         48          |   2239 / 2831 ms  |  8266 / 12991 ms  |   50/50  |
+|         4          |    9.1 s  |    5.47/s  |         46          |   2146 / 2622 ms  |  6098 / 8900 ms   |   50/50  |
+
+*Sampled every 500 ms via `/health/deep`, which is itself under load; approximate.
+
+**Observed**
+- 150/150 submissions accepted across the three runs. No errors, no rate-limit rejections.
+- Throughput scaled 2.15× at 2 workers and 3.13× at 4 workers (1.45× from 2 to 4): diminishing returns by 4 workers.
+- Verdict p95 fell from 27.9 s to 8.9 s (1 → 4 workers). Verdict latency tracked queue drain speed, as expected for a FIFO queue.
+- Derived worker time per job (wall × concurrency ÷ 50, assumes workers busy throughout): ~0.57 s, ~0.53 s, ~0.73 s. Jobs were ~35% slower at 4 workers than at 2. The data does not identify the cause.
+- Enqueue latency stayed at roughly 1.4–2.8 s in all runs while verdict p95 varied 3×, so a backed-up queue did not slow request acceptance. In absolute terms 1.4–2.8 s is slow.
+
+**Not established**
+- Why enqueue takes ~2 s. Hypothesis: sequential round trips to hosted Postgres + 5-connection pool + the test's own polling. N=1 baseline: <580s in enqueueP50ms>.
+- Why per-job time rose at 4 workers (CPU, Docker daemon, or DB).
+- Behaviour beyond 4 workers, or on a server instead of a laptop.
+- Run-to-run variance (single run per setting).
