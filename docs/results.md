@@ -91,6 +91,27 @@
 
 **Leakage check:** narrowed regex (`dataset note|synthetic|intentional|deliberate|negative-control|keyword-stuffer|fictional`) over resumes 15–24: 0 rows. Manual read of the non-skill entities for C06/C07/C08: no entity describes the test design. Caveat: C08's project entity is the text "No completed projects with implementation details or measurable outcomes…" (a statement of absence extracted from the resume body, not a label). The ranker takes the best entity per requirement regardless of type, so this row is unlikely to affect C08's score.
 
+## Predictions (written before running npm run eval)
+
+- Keyword baseline vs C08 (keyword stuffer):
+  I expect C08 to rank unusually highly because it contains
+  20 skill entities despite limited practical evidence.
+
+- Embedding ranker vs C08:
+  I expect C08 may also rank highly because semantic similarity
+  does not automatically distinguish listed skills from
+  demonstrated project experience.
+
+- Hardest job for both rankers:
+  J05 (Full-Stack Engineer), because its six requirements
+  create a challenge for the percentage-based relevance
+  rubric, particularly for backend-oriented candidates.
+
+- Which method will have the higher MRR overall:
+  I predict embeddings will perform slightly better than
+  keyword matching because they may recognise alternative
+  technology terminology in C06 and C07. My estimated
+  improvement is approximately 0.05 MRR.
 
 ## Successfull Tests: tests executed to check if system is secure and protected
 
