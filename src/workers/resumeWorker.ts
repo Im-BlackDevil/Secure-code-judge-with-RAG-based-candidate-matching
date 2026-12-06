@@ -33,24 +33,15 @@ const worker = new Worker<ResumeJobData>('resume-processing', async (job: Job<Re
 worker.on('completed', (job) => console.log(`Resume ${job.data.resumeId} processed`));
 worker.on('failed', async (job, err) => {
   if (!job) return;
-
-  const final =
-    job.attemptsMade >= (job.opts.attempts ?? 1) ||
-    /stalled/i.test(err.message);
-
-  logger.error({
-    event: 'resume_job_failed',
-    resumeId: job.data.resumeId,
-    attempt: job.attemptsMade,
-    final,
-    error: err.message,
-  });
-
+  const final = job.attemptsMade >= (job.opts.attempts ?? 1);
+  logger.error({ event: 'resume_job_failed', resumeId: job.data.resumeId, attempt: job.attemptsMade, final, error: err.message });
   if (final) {
-    await pool.query(
-      'UPDATE resume_profiles SET status = $1 WHERE id = $2',
-      ['failed', job.data.resumeId]
-    );
+    try {
+      await pool.query("UPDATE resume_profiles SET status='failed' WHERE id=$1", [job.data.resumeId]);
+    } catch (dbErr) {
+      // DB unreachable while recording a failure: log it and keep the worker alive
+      logger.error({ event: 'resume_status_update_failed', resumeId: job.data.resumeId, error: (dbErr as Error).message });
+    }
   }
 });
 

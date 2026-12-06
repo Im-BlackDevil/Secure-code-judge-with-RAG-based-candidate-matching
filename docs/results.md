@@ -60,6 +60,38 @@
 | Sandbox fails (nonexistent image, Redis up) | 3 attempts with 2.134 s / 4.197 s backoff, then System Error | 202 in 0.79 s | 6.331 s |
 - **Known limitation:** if the API *starts* while Redis is down, the first enqueue waits until Redis is available. This is a deploy-order issue.
 
+### F9. Valid PDFs rejected with "Could not read PDF" (Step 16)
+- **Observed:** uploading the ten synthetic resumes (~3 KB each), C01 and C02 returned 202 (ids 14, 15); C03 returned `400 {"error":"Could not read PDF"}`. My route's `catch` hid the underlying error.
+- **Checked:** all ten files pass `qpdf --check` and extract with `pdftotext`, so the PDFs are valid.
+- **Cause, as far as established:** `pdf-parse` 1.1.1 (bundles pdf.js 1.10.100) throws `bad XRef entry` intermittently when given a Node `Buffer` for these small files. Reproduced in a clean Linux/Node 22 sandbox by my assistant, not on my machine: first parse in a fresh server failed 5/5 runs with a Buffer, 0/50 with a `Uint8Array`; ten files parsed concurrently failed 60/300 with Buffers, 0/300 with `Uint8Array`; a 6.8 KB PDF parsed fine as a Buffer (n=1). Not established: why a Buffer matters, and the exact trigger on my machine (Windows, Node 24) where the third upload failed.
+- **Fix:** `pdfParse(new Uint8Array(req.file.buffer))`, plus logging of the real parse error. A text file renamed `.pdf` is still rejected with 400.
+- **Result on my machine after the fix:** C03–C10 all returned 202 (ids 16–23); no pdf parse failed lines in the API log.
+- **Follow-up:** `pdf-parse` 1.1.x is unmaintained; replacing it with a maintained parser is on the "what I'd do next" list.
+
+### F10. Resume worker crashed during a network/DNS outage (Step 16)
+- **Observed:** while processing the evaluation resumes the worker logged one Gemini 503 and one `fetch failed`, then `getaddrinfo ENOTFOUND aws-0-ap-south-1.pooler.supabase.com` on every retry. Resume 14 exhausted its 4 attempts, then the worker process exited (started 17:05:12, `[ERROR]` at 17:20:40). All ten resumes stayed `pending`.
+- **Causes:** (1) a network/DNS outage of about 100 s on my machine (cause not established); (2) a bug in my `failed` handler: on the final failure it awaited a DB update with no try/catch, the DB was unreachable, and the unhandled rejection killed the process. The same bug existed in the execution worker.
+- **Also observed:** the retry budget (5 s + 10 s + 20 s of backoff) was shorter than the outage.
+- **Fix:** try/catch around the status update in both workers, with the failure logged. <If used: attempts raised to 6 with a 10 s backoff base.>
+- **Result after fix:** restarted worker processed resumes 16–23 and C02 (15) finished too; resume 14 (C01) was dead (its status update failed during the outage) and was re-uploaded as resume 24. All ten resumes were ready. Queue history afterwards: failed 4, completed 17 (includes older test jobs).
+- **Known gap:** if the DB is down at the moment a job finally fails, its row stays `pending` even though the job failed. A periodic reconciler would fix this. Not built.
+
+### Extraction check (resumes 15–24; C01 re-uploaded as 24)
+| Candidate | Resume id | Skills | Projects | Experience |
+|    C01    |     24    |   10   |     2    |      2     |
+|    C02    |     15    |   10   |     2    |      2     |
+|    C03    |     16    |   10   |     2    |      2     |
+|    C04    |     17    |   10   |     2    |      2     |
+|    C05    |     18    |   10   |     2    |      2     |
+|    C06    |     19    |   10   |     2    |      2     |
+|    C07    |     20    |   10   |     2    |      2     |
+|    C08    |     21    |   20   |     1    |      1     |
+|    C09    |     22    |    8   |     2    |      1     |
+|    C10    |     23    |   10   |     2    |      2     |
+
+**Leakage check:** narrowed regex (`dataset note|synthetic|intentional|deliberate|negative-control|keyword-stuffer|fictional`) over resumes 15–24: 0 rows. Manual read of the non-skill entities for C06/C07/C08: no entity describes the test design. Caveat: C08's project entity is the text "No completed projects with implementation details or measurable outcomes…" (a statement of absence extracted from the resume body, not a label). The ranker takes the best entity per requirement regardless of type, so this row is unlikely to affect C08's score.
+
+
 ## Successfull Tests: tests executed to check if system is secure and protected
 
 ### Ranking Regression Test (`npm run test:unit`)

@@ -51,7 +51,13 @@ worker.on('failed', async (job, err) => {
   if (!job) return;
   const final = job.attemptsMade >= (job.opts.attempts ?? 1) || /stalled/i.test(err.message);
   logger.error({ event: 'submission_job_failed', submissionId: job.data.submissionId, attempt: job.attemptsMade, final, err: err.message });
-  if (final) await pool.query("UPDATE submissions SET status='System Error' WHERE id=$1", [job.data.submissionId]);
+  if (final) {
+    try {
+      await pool.query("UPDATE submissions SET status='System Error' WHERE id=$1", [job.data.submissionId]);
+    } catch (dbErr) {
+      logger.error({ event: 'submission_status_update_failed', submissionId: job.data.submissionId, err: (dbErr as Error).message });
+    }
+  }
 });
 
 cleanupOrphans().then(n => logger.info({ event: 'orphans_reaped', count: n }));

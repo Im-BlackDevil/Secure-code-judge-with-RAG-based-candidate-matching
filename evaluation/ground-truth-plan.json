@@ -1,0 +1,59 @@
+{
+  "rubric": "Relevant means hands-on evidence in a project or experience entry for at least 60% of a job's required skills. Skills-list-only claims do not count. Coursework without implementation evidence does not count as hands-on project evidence.",
+  "candidateCodes": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "jobs": [
+    {
+      "jobCode": "J01",
+      "relevantCandidateCodes": [
+        "C01",
+        "C05",
+        "C06"
+      ],
+      "notes": "Backend evidence: Node.js/Node runtime, PostgreSQL/Postgres, REST-style endpoints, Docker; the synonym case is intentional."
+    },
+    {
+      "jobCode": "J02",
+      "relevantCandidateCodes": [
+        "C02",
+        "C05",
+        "C07"
+      ],
+      "notes": "Frontend evidence: React/ReactJS, TypeScript, JavaScript, CSS, and accessibility where documented."
+    },
+    {
+      "jobCode": "J03",
+      "relevantCandidateCodes": [
+        "C03"
+      ],
+      "notes": "ML evidence: Python, PyTorch, scikit-learn, ML pipelines, and model evaluation."
+    },
+    {
+      "jobCode": "J04",
+      "relevantCandidateCodes": [
+        "C04"
+      ],
+      "notes": "DevOps evidence: Linux, Docker, Kubernetes, CI/CD, and Terraform."
+    },
+    {
+      "jobCode": "J05",
+      "relevantCandidateCodes": [
+        "C01",
+        "C05",
+        "C06"
+      ],
+      "notes": "Applied exactly the guide's 60% evidence threshold to six requirements (at least four evidenced). C01 and C06 demonstrate five of six; they are backend-oriented and do not claim React experience. This is a useful limitation of a percentage-only rubric and should be retained transparently."
+    }
+  ],
+  "important": "These labels are frozen before ranking. Do not change them after seeing model output. After database insertion, map candidate codes and job codes to the actual database IDs returned by the API; do not assume IDs."
+}
