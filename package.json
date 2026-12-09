@@ -10,7 +10,7 @@
     "worker": "ts-node-dev --respawn --transpile-only src/workers/executionWorker.ts",
     "resume-worker": "ts-node-dev --respawn --transpile-only src/workers/resumeWorker.ts",
     "test": "vitest run",
-    "test:unit": "vitest run tests/ranking.test.ts",
+    "test:unit": "vitest run tests/ranking.test.ts tests/evalMetrics.test.ts",
     "test:sandbox": "vitest run tests/sandbox.test.ts",
     "loadtest": "ts-node --transpile-only scripts/loadTest.ts",
     "eval": "ts-node --transpile-only scripts/evalMatching.ts"

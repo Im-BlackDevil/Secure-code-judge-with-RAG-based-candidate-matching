@@ -113,6 +113,36 @@
   technology terminology in C06 and C07. My estimated
   improvement is approximately 0.05 MRR.
 
+## Retrieval evaluation, run 1 (baseline)
+- **Raw output:** `evaluation/results-2026-12-09T07-20-53-342Z.json`
+- **Setup:** 10 fictional resumes, 5 jobs, labels frozen in a commit before any ranking (`evaluation/labels.json`); predictions committed before the run. Embeddings: per-requirement best-match similarity averaged across requirements. Keyword: count of required skills found literally (case-insensitive substring) in the resume text. Scores equal to 6 decimals are treated as tied and reported as a range (worst case - best case) instead of being broken by resume id.
+
+|        Method       |     Hit@1     | Hit@3 |      MRR      | Jobs with tie ambiguity |
+|      Embeddings     | 0.400 - 1.000 | 1.000 | 0.700 - 1.000 |            3            |
+|   Keyword baseline  | 0.400 - 1.000 | 1.000 | 0.700 - 1.000 |            3            |
+| Chance (calculated) |      0.22     | 0.545 |      0.439    |                         |
+
+First relevant candidate's rank, both methods: J01 1–2, J02 1, J03 1, J04 1–2, J05 1–2.
+
+### Predictions vs outcome
+| Prediction | Outcome |
+|---|---|
+| Keyword baseline ranks C08 unusually high | Confirmed (top 2 on 4 of 5 jobs); stated reason was imprecise: the baseline counts literal skills, not entities |
+| Embedding ranker also ranks C08 high |               Confirmed             |
+|               J05 hardest            | Not supported (J01, J04, J05 equal) |
+| Embeddings beat keyword by ~0.05 MRR |   Not supported (identical ranges)  |
+
+### F11. The keyword stuffer is not separated by either method
+- **Observed:** C08 (labelled relevant for no job; 20 skill entities, project entity "No completed projects with implementation details…") tied with the best relevant candidate at rank 1–2 on J01, J04 and J05 for both methods, ranked 2nd on J03, and 4th (tied with relevant C05) on J02.
+- **Cause (hypothesis, not tested):** the resumes list the requirement's exact words, so the best match per requirement is the identical skill entry (similarity ~1.0); the ranker takes the best entity regardless of type, so a skills list scores as well as demonstrated experience.
+- **Next:** corroboration experiment (separate run, baseline code unchanged). A uniform down-weight of skill matches was considered and rejected: it scales every candidate equally and cannot change the order.
+
+### F12. The pre-registered metrics cannot distinguish the methods
+- Hit@3 = 1.000 for both (chance 0.545), and the MRR ranges are identical, so no claim that either method is better is supported.
+- Exploratory observation (not a pre-registered metric): on J01 the embedding ranker separated C05 (0.9415), C06 (0.9085) and the irrelevant junior C09 (0.7748) where the keyword baseline tied all three at 4.
+- **Caveats:** 5 jobs and 10 resumes; wide tie ranges; labels were authored with the dataset, so results are indicative, not statistically meaningful. The keyword baseline matches exact lowercase strings ("REST APIs" does not match "REST API").
+
+
 ## Successfull Tests: tests executed to check if system is secure and protected
 
 ### Ranking Regression Test (`npm run test:unit`)
@@ -173,3 +203,4 @@ Limits under test: 128 MB memory with no swap, 0.5 CPU, 50 PIDs, no network, rea
 - Why per-job time rose at 4 workers (CPU, Docker daemon, or DB).
 - Behaviour beyond 4 workers, or on a server instead of a laptop.
 - Run-to-run variance (single run per setting).
+
