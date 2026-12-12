@@ -67,3 +67,26 @@ export function summarise(list: RankMetrics[]): Summary {
     jobsWithTieAmbiguity: list.filter(m => m.bestRank !== null && m.bestRank !== m.worstRank).length
   };
 }
+
+export interface Intrusion {
+  below: number;         // relevant candidates scoring strictly below the stuffer
+  tied: number;          // relevant candidates tied with the stuffer (equal to `precision` decimals)
+  relevantTotal: number;
+}
+
+// How badly a known non-relevant candidate (the keyword stuffer) intrudes among the relevant ones.
+export function stufferIntrusion(items: Scored[], relevant: Set<number>, stufferId: number, precision = 6): Intrusion {
+  const key = (s: number) => Number(s.toFixed(precision));
+  const stuffer = items.find(i => i.id === stufferId);
+  if (!stuffer) return { below: 0, tied: 0, relevantTotal: relevant.size };
+  const sk = key(stuffer.score);
+  let below = 0;
+  let tied = 0;
+  for (const it of items) {
+    if (!relevant.has(it.id)) continue;
+    const k = key(it.score);
+    if (k < sk) below++;
+    else if (k === sk) tied++;
+  }
+  return { below, tied, relevantTotal: relevant.size };
+}

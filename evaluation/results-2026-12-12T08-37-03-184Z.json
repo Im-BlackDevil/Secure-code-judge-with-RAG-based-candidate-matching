@@ -1,0 +1,1165 @@
+{
+  "runAt": "2026-12-12T08:37:03.184Z",
+  "note": "Run 2 adds the corroborated method (alpha = 0.5, fixed in advance). Ties: scores equal to 6 decimals.",
+  "candidatePool": [
+    24,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "stufferResumeId": 21,
+  "summary": {
+    "embeddings": {
+      "hit1": [
+        0.4,
+        1
+      ],
+      "hit3": [
+        1,
+        1
+      ],
+      "mrr": [
+        0.7,
+        1
+      ],
+      "jobsWithTieAmbiguity": 3
+    },
+    "corroborated": {
+      "hit1": [
+        1,
+        1
+      ],
+      "hit3": [
+        1,
+        1
+      ],
+      "mrr": [
+        1,
+        1
+      ],
+      "jobsWithTieAmbiguity": 0
+    },
+    "keyword": {
+      "hit1": [
+        0.4,
+        1
+      ],
+      "hit3": [
+        1,
+        1
+      ],
+      "mrr": [
+        0.7,
+        1
+      ],
+      "jobsWithTieAmbiguity": 3
+    }
+  },
+  "stufferTotals": {
+    "embeddings": {
+      "below": 4,
+      "tied": 4,
+      "total": 11
+    },
+    "corroborated": {
+      "below": 1,
+      "tied": 0,
+      "total": 11
+    },
+    "keyword": {
+      "below": 4,
+      "tied": 4,
+      "total": 11
+    }
+  },
+  "perJob": [
+    {
+      "jobId": 4,
+      "title": "Backend Developer",
+      "requirements": [
+        "Node.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Docker",
+        "Redis"
+      ],
+      "relevantResumeIds": [
+        24,
+        18,
+        19
+      ],
+      "embeddings": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 2,
+          "tiedGroupSize": 2,
+          "hit1": [
+            0,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            0.5,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 2,
+          "tied": 1,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 21,
+            "score": 0.9993839859701868
+          },
+          {
+            "id": 24,
+            "score": 0.9993839859701868
+          },
+          {
+            "id": 18,
+            "score": 0.9414349166246115
+          },
+          {
+            "id": 19,
+            "score": 0.9084718403733298
+          },
+          {
+            "id": 22,
+            "score": 0.773879200741548
+          },
+          {
+            "id": 17,
+            "score": 0.7644415408453792
+          },
+          {
+            "id": 20,
+            "score": 0.7337459732319876
+          },
+          {
+            "id": 15,
+            "score": 0.7274991727941809
+          },
+          {
+            "id": 16,
+            "score": 0.6709799328832845
+          },
+          {
+            "id": 23,
+            "score": 0.6583703956626447
+          }
+        ]
+      },
+      "corroborated": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 0,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 24,
+            "score": 0.8368090816289703
+          },
+          {
+            "id": 18,
+            "score": 0.79401277628412
+          },
+          {
+            "id": 19,
+            "score": 0.7892751203264525
+          },
+          {
+            "id": 21,
+            "score": 0.7701285627920411
+          },
+          {
+            "id": 22,
+            "score": 0.7016961339121083
+          },
+          {
+            "id": 17,
+            "score": 0.6892777157493327
+          },
+          {
+            "id": 20,
+            "score": 0.6679702864228663
+          },
+          {
+            "id": 15,
+            "score": 0.6670322750791163
+          },
+          {
+            "id": 16,
+            "score": 0.6255639349199631
+          },
+          {
+            "id": 23,
+            "score": 0.618803911447564
+          }
+        ]
+      },
+      "keyword": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 2,
+          "tiedGroupSize": 2,
+          "hit1": [
+            0,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            0.5,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 2,
+          "tied": 1,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 21,
+            "score": 5
+          },
+          {
+            "id": 24,
+            "score": 5
+          },
+          {
+            "id": 18,
+            "score": 4
+          },
+          {
+            "id": 19,
+            "score": 4
+          },
+          {
+            "id": 22,
+            "score": 4
+          },
+          {
+            "id": 17,
+            "score": 1
+          },
+          {
+            "id": 15,
+            "score": 1
+          },
+          {
+            "id": 16,
+            "score": 0
+          },
+          {
+            "id": 20,
+            "score": 0
+          },
+          {
+            "id": 23,
+            "score": 0
+          }
+        ]
+      }
+    },
+    {
+      "jobId": 5,
+      "title": "Frontend Engineer",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "CSS",
+        "Accessibility"
+      ],
+      "relevantResumeIds": [
+        15,
+        18,
+        20
+      ],
+      "embeddings": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 1,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 15,
+            "score": 0.9985697987511806
+          },
+          {
+            "id": 20,
+            "score": 0.9673291634743109
+          },
+          {
+            "id": 18,
+            "score": 0.9333660940952111
+          },
+          {
+            "id": 21,
+            "score": 0.9333660940952111
+          },
+          {
+            "id": 22,
+            "score": 0.7958632403148126
+          },
+          {
+            "id": 19,
+            "score": 0.7743827326319923
+          },
+          {
+            "id": 24,
+            "score": 0.7663342748994809
+          },
+          {
+            "id": 23,
+            "score": 0.718218706810174
+          },
+          {
+            "id": 17,
+            "score": 0.680641536431315
+          },
+          {
+            "id": 16,
+            "score": 0.6714433305178776
+          }
+        ]
+      },
+      "corroborated": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 0,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 15,
+            "score": 0.8468125620519207
+          },
+          {
+            "id": 20,
+            "score": 0.8233570335960397
+          },
+          {
+            "id": 18,
+            "score": 0.79761678785951
+          },
+          {
+            "id": 21,
+            "score": 0.7547314934512457
+          },
+          {
+            "id": 22,
+            "score": 0.7038744445419953
+          },
+          {
+            "id": 24,
+            "score": 0.6984276474060902
+          },
+          {
+            "id": 19,
+            "score": 0.6956429212511142
+          },
+          {
+            "id": 23,
+            "score": 0.673582790418157
+          },
+          {
+            "id": 17,
+            "score": 0.6445530885035062
+          },
+          {
+            "id": 16,
+            "score": 0.6365376385810588
+          }
+        ]
+      },
+      "keyword": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 2,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 1,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 20,
+            "score": 5
+          },
+          {
+            "id": 15,
+            "score": 5
+          },
+          {
+            "id": 18,
+            "score": 4
+          },
+          {
+            "id": 21,
+            "score": 4
+          },
+          {
+            "id": 19,
+            "score": 1
+          },
+          {
+            "id": 22,
+            "score": 1
+          },
+          {
+            "id": 23,
+            "score": 1
+          },
+          {
+            "id": 24,
+            "score": 1
+          },
+          {
+            "id": 16,
+            "score": 0
+          },
+          {
+            "id": 17,
+            "score": 0
+          }
+        ]
+      }
+    },
+    {
+      "jobId": 6,
+      "title": "Machine Learning Engineer",
+      "requirements": [
+        "Python",
+        "PyTorch",
+        "scikit-learn",
+        "ML pipelines",
+        "model evaluation"
+      ],
+      "relevantResumeIds": [
+        16
+      ],
+      "embeddings": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 0,
+          "relevantTotal": 1
+        },
+        "scores": [
+          {
+            "id": 16,
+            "score": 0.998980361471683
+          },
+          {
+            "id": 21,
+            "score": 0.93500941873721
+          },
+          {
+            "id": 20,
+            "score": 0.6912714713743513
+          },
+          {
+            "id": 19,
+            "score": 0.6872366424103408
+          },
+          {
+            "id": 22,
+            "score": 0.6860403600919135
+          },
+          {
+            "id": 17,
+            "score": 0.6809686895681106
+          },
+          {
+            "id": 18,
+            "score": 0.6706927719840394
+          },
+          {
+            "id": 15,
+            "score": 0.6670043956659795
+          },
+          {
+            "id": 24,
+            "score": 0.660834133577605
+          },
+          {
+            "id": 23,
+            "score": 0.6557083535398162
+          }
+        ]
+      },
+      "corroborated": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 0,
+          "relevantTotal": 1
+        },
+        "scores": [
+          {
+            "id": 16,
+            "score": 0.8474433078519933
+          },
+          {
+            "id": 21,
+            "score": 0.7480094379204187
+          },
+          {
+            "id": 17,
+            "score": 0.6514071872329504
+          },
+          {
+            "id": 19,
+            "score": 0.6356408577563877
+          },
+          {
+            "id": 20,
+            "score": 0.6355064332757513
+          },
+          {
+            "id": 22,
+            "score": 0.635350760954543
+          },
+          {
+            "id": 18,
+            "score": 0.6317902418586065
+          },
+          {
+            "id": 15,
+            "score": 0.6273256523715277
+          },
+          {
+            "id": 24,
+            "score": 0.62495563751321
+          },
+          {
+            "id": 23,
+            "score": 0.6236142475876427
+          }
+        ]
+      },
+      "keyword": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 0,
+          "relevantTotal": 1
+        },
+        "scores": [
+          {
+            "id": 16,
+            "score": 5
+          },
+          {
+            "id": 21,
+            "score": 3
+          },
+          {
+            "id": 17,
+            "score": 0
+          },
+          {
+            "id": 18,
+            "score": 0
+          },
+          {
+            "id": 19,
+            "score": 0
+          },
+          {
+            "id": 22,
+            "score": 0
+          },
+          {
+            "id": 20,
+            "score": 0
+          },
+          {
+            "id": 23,
+            "score": 0
+          },
+          {
+            "id": 15,
+            "score": 0
+          },
+          {
+            "id": 24,
+            "score": 0
+          }
+        ]
+      }
+    },
+    {
+      "jobId": 7,
+      "title": "DevOps Engineer",
+      "requirements": [
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Terraform"
+      ],
+      "relevantResumeIds": [
+        17
+      ],
+      "embeddings": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 2,
+          "tiedGroupSize": 2,
+          "hit1": [
+            0,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            0.5,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 1,
+          "relevantTotal": 1
+        },
+        "scores": [
+          {
+            "id": 17,
+            "score": 0.9995905399539742
+          },
+          {
+            "id": 21,
+            "score": 0.9995905399539742
+          },
+          {
+            "id": 19,
+            "score": 0.7739065312020122
+          },
+          {
+            "id": 18,
+            "score": 0.769399774169442
+          },
+          {
+            "id": 24,
+            "score": 0.7677290173541611
+          },
+          {
+            "id": 16,
+            "score": 0.6975674696204861
+          },
+          {
+            "id": 22,
+            "score": 0.6962320792518546
+          },
+          {
+            "id": 20,
+            "score": 0.6894702497289754
+          },
+          {
+            "id": 15,
+            "score": 0.6873138419158115
+          },
+          {
+            "id": 23,
+            "score": 0.6869022844237687
+          }
+        ]
+      },
+      "corroborated": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 0,
+          "relevantTotal": 1
+        },
+        "scores": [
+          {
+            "id": 17,
+            "score": 0.8556215884206531
+          },
+          {
+            "id": 21,
+            "score": 0.7745577367626665
+          },
+          {
+            "id": 19,
+            "score": 0.7040089946267397
+          },
+          {
+            "id": 24,
+            "score": 0.6969069444801717
+          },
+          {
+            "id": 18,
+            "score": 0.6959374701904534
+          },
+          {
+            "id": 16,
+            "score": 0.6513061505751079
+          },
+          {
+            "id": 15,
+            "score": 0.6426848370418751
+          },
+          {
+            "id": 20,
+            "score": 0.6406974813415255
+          },
+          {
+            "id": 22,
+            "score": 0.6370176754046045
+          },
+          {
+            "id": 23,
+            "score": 0.6367321823465879
+          }
+        ]
+      },
+      "keyword": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 2,
+          "tiedGroupSize": 2,
+          "hit1": [
+            0,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            0.5,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 0,
+          "tied": 1,
+          "relevantTotal": 1
+        },
+        "scores": [
+          {
+            "id": 17,
+            "score": 5
+          },
+          {
+            "id": 21,
+            "score": 5
+          },
+          {
+            "id": 16,
+            "score": 1
+          },
+          {
+            "id": 18,
+            "score": 1
+          },
+          {
+            "id": 19,
+            "score": 1
+          },
+          {
+            "id": 22,
+            "score": 1
+          },
+          {
+            "id": 24,
+            "score": 1
+          },
+          {
+            "id": 20,
+            "score": 0
+          },
+          {
+            "id": 23,
+            "score": 0
+          },
+          {
+            "id": 15,
+            "score": 0
+          }
+        ]
+      }
+    },
+    {
+      "jobId": 8,
+      "title": "Full-Stack Engineer",
+      "requirements": [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "REST APIs",
+        "TypeScript",
+        "Docker"
+      ],
+      "relevantResumeIds": [
+        24,
+        18,
+        19
+      ],
+      "embeddings": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 2,
+          "tiedGroupSize": 2,
+          "hit1": [
+            0,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            0.5,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 2,
+          "tied": 1,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 18,
+            "score": 0.9988343418280854
+          },
+          {
+            "id": 21,
+            "score": 0.9988343418280854
+          },
+          {
+            "id": 24,
+            "score": 0.9476212785484743
+          },
+          {
+            "id": 19,
+            "score": 0.8687995537304903
+          },
+          {
+            "id": 15,
+            "score": 0.8287695879051037
+          },
+          {
+            "id": 20,
+            "score": 0.8169016569493807
+          },
+          {
+            "id": 22,
+            "score": 0.781596811121132
+          },
+          {
+            "id": 17,
+            "score": 0.7429335697706763
+          },
+          {
+            "id": 23,
+            "score": 0.6723426294353043
+          },
+          {
+            "id": 16,
+            "score": 0.6705055204345277
+          }
+        ]
+      },
+      "corroborated": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 1,
+          "tiedGroupSize": 1,
+          "hit1": [
+            1,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            1,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 1,
+          "tied": 0,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 18,
+            "score": 0.8319051813103839
+          },
+          {
+            "id": 24,
+            "score": 0.8044628562770336
+          },
+          {
+            "id": 21,
+            "score": 0.7711465905534727
+          },
+          {
+            "id": 19,
+            "score": 0.762580404675556
+          },
+          {
+            "id": 15,
+            "score": 0.7335948910686912
+          },
+          {
+            "id": 20,
+            "score": 0.7259444808778522
+          },
+          {
+            "id": 22,
+            "score": 0.7031029964013538
+          },
+          {
+            "id": 17,
+            "score": 0.6767574867196483
+          },
+          {
+            "id": 23,
+            "score": 0.6302430586351878
+          },
+          {
+            "id": 16,
+            "score": 0.6282925975170001
+          }
+        ]
+      },
+      "keyword": {
+        "metrics": {
+          "bestRank": 1,
+          "worstRank": 2,
+          "tiedGroupSize": 2,
+          "hit1": [
+            0,
+            1
+          ],
+          "hit3": [
+            1,
+            1
+          ],
+          "rr": [
+            0.5,
+            1
+          ],
+          "unranked": 0
+        },
+        "stufferIntrusion": {
+          "below": 2,
+          "tied": 1,
+          "relevantTotal": 3
+        },
+        "scores": [
+          {
+            "id": 18,
+            "score": 6
+          },
+          {
+            "id": 21,
+            "score": 6
+          },
+          {
+            "id": 24,
+            "score": 5
+          },
+          {
+            "id": 19,
+            "score": 4
+          },
+          {
+            "id": 22,
+            "score": 3
+          },
+          {
+            "id": 15,
+            "score": 3
+          },
+          {
+            "id": 20,
+            "score": 2
+          },
+          {
+            "id": 17,
+            "score": 1
+          },
+          {
+            "id": 16,
+            "score": 0
+          },
+          {
+            "id": 23,
+            "score": 0
+          }
+        ]
+      }
+    }
+  ]
+}

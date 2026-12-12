@@ -171,6 +171,38 @@ First relevant candidate's rank, both methods: J01 1–2, J02 1, J03 1, J04 1–
 
 - **Caveats:** The same 10 resumes and 5 jobs were used to design the method. This is an exploratory demonstration, not independent validation. A keyword-stuffer that also pads project descriptions could defeat the method, and genuine candidates with thin project descriptions could be penalized.
 
+## Experiment 1 result (run 2): corroborated scoring, alpha = 0.5
+- **Raw output:** `evaluation/results-2026-12-12T08-37-03-184Z.json`
+- **Regression check:** the embeddings row reproduced run 1 (Hit@1 0.400–1.000, Hit@3 1.000, MRR 0.700–1.000; stuffer 4 below / 4 tied of 11). Scores differ from run 1 in the 3rd–4th decimal (up to ~0.0015, e.g. J02 C05 0.9349 → 0.9334) because the embedding API returns slightly different vectors for the same requirement text across calls; tie structure was unchanged.
+
+| Method | Hit@1 | Hit@3 | MRR | Jobs with tie ambiguity | Relevant below stuffer | Relevant tied with stuffer |
+|---|---|---|---|---|---|---|
+| Embeddings (run 1 method) | 0.400 – 1.000 | 1.000 | 0.700 – 1.000 | 3 | 4 | 4 |
+| Corroborated (alpha 0.5) | 1.000 | 1.000 | 1.000 | 0 | 1 | 0 |
+| Keyword baseline | 0.400 – 1.000 | 1.000 | 0.700 – 1.000 | 3 | 4 | 4 |
+
+(11 relevant candidates in total.)
+
+### Against the pre-registered criteria
+- Stuffer no longer ties with or outranks the best relevant candidate on J01, J04, J05: **met** (C01 0.8368 vs C08 0.7701; C04 0.8556 vs 0.7746; C05 0.8319 vs 0.7711).
+- No job's first relevant candidate ranks worse than in run 1: **met** (rank 1 on all five jobs).
+- Remaining intrusion: J05, relevant candidate C06 (0.7626) scores below C08 (0.7711), a margin of 0.0085. C06 uses alternative terminology ("Node runtime", "HTTP JSON endpoints"), resulting in partial skill-side similarity. Its J05 relevance label is also debatable because it does not claim React experience.
+- My predictions versus actual results:
+    -> J01: Predicted C01 ≈ 0.837, C05 ≈ 0.794, C06 ≈ 0.789 and C08 ≈ 0.770. Actual: 0.8368, 0.7940, 0.7893 and 0.7701. Prediction confirmed.
+
+    -> J04: Predicted C04 ≈ 0.856 and C08 ≈ 0.775. Actual: 0.8556 and 0.7746. Prediction confirmed.
+
+    -> J05: Predicted C05 ≈ 0.832, C01 ≈ 0.805, C08 ≈ 0.771 and C06 ≈ 0.763. Actual: 0.8319, 0.8045, 0.7711 and 0.7626. Predicted ordering confirmed, including C08 remaining above C06.
+
+    -> Primary metric: Predicted 1 relevant candidate below and 1 tied with C08. Actual: 1 below and 0 tied.
+
+### Interpretation and caveats
+- Designed on the same data it was tested on; my hand arithmetic from the diagnosis predicted the J01/J05 scores to 3 decimals. This confirms the implementation, not generalization.
+- Margin between C08 and the lowest relevant candidate above it: J01 0.019, J02 0.043, J04 0.081, J05 −0.0085 (C08 above C06). Small margins are fragile.
+- Cost: candidates who express skills in different words are penalised on the skill side (C06).
+- Not tested: a stuffer that also pads its project text with the same keywords; genuine candidates with thin project descriptions.
+- n = 5 jobs, 10 resumes, one stuffer.
+
 
 ## Successfull Tests: tests executed to check if system is secure and protected
 
