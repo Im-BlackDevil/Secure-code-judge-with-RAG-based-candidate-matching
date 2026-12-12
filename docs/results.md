@@ -142,6 +142,35 @@ First relevant candidate's rank, both methods: J01 1–2, J02 1, J03 1, J04 1–
 - Exploratory observation (not a pre-registered metric): on J01 the embedding ranker separated C05 (0.9415), C06 (0.9085) and the irrelevant junior C09 (0.7748) where the keyword baseline tied all three at 4.
 - **Caveats:** 5 jobs and 10 resumes; wide tie ranges; labels were authored with the dataset, so results are indicative, not statistically meaningful. The keyword baseline matches exact lowercase strings ("REST APIs" does not match "REST API").
 
+### F11 update: hypothesis check (scripts/diagnoseMatches.ts, jobs 4, 7, 8; exploratory)
+- **Confirmed:** C08's best skill match is the identical string (similarity 0.998–1.000), same as relevant candidates who list the skill. On skills alone C08 is indistinguishable.
+- **Evidence signal:** mean best project/experience similarity per candidate: relevant 0.647–0.712 (C01 0.674/0.661, C05 0.647/0.665, C06 0.670/0.656, C04 0.712), C08 0.541–0.550. Gap ≥ 0.097 on every comparison. Per requirement, C08's range was 0.490–0.603 (mostly its "No completed projects…" / "Engaged in independent learning…" entries); relevant candidates fall into that range only on requirements they lack (C05/Redis 0.585, C01/React 0.607, C06/React 0.600).
+- **Also observed:** the embedding ranker gives synonym credit that the literal baseline cannot (C06: "Postgres" 0.952, "Node runtime" 0.835, "HTTP JSON endpoints" 0.756); first-relevant metrics do not show it.
+- **Caveats:** all evidence similarities lie in 0.49–0.77 (a narrow band); diagnosis done on the evaluation set itself.
+
+## Experiment 1 (pre-registered): corroborated scoring
+
+- **Method:** Per requirement, score = 0.5 × best skill-entity similarity + 0.5 × best project/experience-entity similarity (a missing side counts as 0). Candidate score = mean over requirements. Alpha = 0.5 is fixed; no other value will be tried.
+
+- **Primary metric:** Number of relevant candidates scoring below or tied with the keyword stuffer C08, summed over all five jobs (11 relevant candidates in total).
+
+- **Run-1 baseline:** Embeddings: 4 below, 4 tied. Keyword: 4 below, 4 tied.
+
+- **Secondary metrics:** Hit@1, Hit@3 and MRR ranges.
+
+- **My predictions:**
+  - J01: C01 ≈ 0.837, C05 ≈ 0.794, C06 ≈ 0.789, C08 ≈ 0.770. All three relevant candidates should rank above C08.
+  - J04: C04 ≈ 0.856, C08 ≈ 0.775. C04 should rank above C08.
+  - J05: C05 ≈ 0.832, C01 ≈ 0.805, C08 ≈ 0.771, C06 ≈ 0.763. C08 should rank below the two stronger relevant candidates, but may still outrank C06.
+  - Expected primary metric: 1 relevant candidate below C08 and 1 tied, out of 11. This assumes the existing J02 tie remains and no new intrusion appears on J03. The undiagnosed jobs may change this prediction.
+  - I expect the first relevant candidate to rank first on J01, J04 and J05.
+
+- **Success:** C08 no longer ties with or outranks the best relevant candidate on J01, J04 and J05, AND no job's first relevant candidate ranks worse than in run 1.
+
+- **Failure / neutral:** If C08 still ties with or outranks the best relevant candidate, or if any job's first relevant candidate ranks worse than run 1, the experiment does not meet its success criteria.
+
+- **Caveats:** The same 10 resumes and 5 jobs were used to design the method. This is an exploratory demonstration, not independent validation. A keyword-stuffer that also pads project descriptions could defeat the method, and genuine candidates with thin project descriptions could be penalized.
+
 
 ## Successfull Tests: tests executed to check if system is secure and protected
 
