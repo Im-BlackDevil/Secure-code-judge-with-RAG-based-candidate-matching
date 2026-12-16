@@ -1,7 +1,7 @@
 # Tests & Results log
 
 ## Environment
-- Machine: <CPU model, cores, RAM>
+- Machine: Lenovo Yoga Slim 7 14IMH9, Intel Core Ultra 7 155H, 16 cores (22 logical processors), 32 GB RAM (31.4 GB detected)
 - OS: Windows <11>, Docker Desktop <4.98.0> (WSL2 backend)
 - Node v24.0.1, TypeScript 6.0.3 (pinned; TS 7 breaks ts-node), ts-node-dev 2.0.0
 - Postgres: Supabase free tier via session pooler; Redis: `redis:latest` in Docker
@@ -243,7 +243,7 @@ Limits under test: 128 MB memory with no swap, 0.5 CPU, 50 PIDs, no network, rea
 
 ## Load test: burst of 50 simultaneous submissions
 
-**Setup:** <laptop Lenovo Yoga Slim 7 14IMH9, Intel Core Ultra 7 155H, 16 cores, 32GB>; Docker Desktop (WSL2); API, execution worker and Redis (container) on the same machine; Postgres on Supabase (<Asia>), pool max 5 per process; each sandbox container capped at 0.5 CPUse / 128 MB; problem 1 (sum of two numbers); client polls every 250 ms; rate limit raised to 1000/min for the test. **One run per setting (n = 1)** <update if repeated>.
+**Setup:** Lenovo Yoga Slim 7 14IMH9, Intel Core Ultra 7 155H, 16 cores (22 logical processors), 32 GB RAM (31.4 GB detected); Docker Desktop (WSL2); API, execution worker and Redis (container) on the same machine; Postgres on Supabase (ap-south-1), pool max 5 per process; each sandbox container capped at 0.5 CPU / 128 MB; problem 1 (sum of two numbers); client polls every 250 ms; rate limit raised to 1000/min for the test. **One run per setting (n = 1).**
 
 | Worker concurrency | Wall time | Throughput | Peak queue waiting* | Enqueue p50 / p95 | Verdict p50 / p95 | Accepted |
 |         1          |   28.6 s  |    1.75/s  |         49          |   1383 / 1684 ms  |  12862 / 27929 ms |   50/50  |
