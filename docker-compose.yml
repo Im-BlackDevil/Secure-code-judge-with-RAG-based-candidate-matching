@@ -1,0 +1,8 @@
+# Redis for the BullMQ queues. The Python sandbox containers are created by the
+# execution worker at runtime (pull the image once: docker pull python:3.11-slim).
+services:
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    restart: unless-stopped

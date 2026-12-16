@@ -1,0 +1,57 @@
+{
+  "candidateResumeIds": [
+    24,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "jobs": [
+    {
+      "jobId": 4,
+      "relevant": [
+        24,
+        18,
+        19
+      ],
+      "note": "J01: Backend evidence: Node.js/Node runtime, PostgreSQL/Postgres, REST-style endpoints, Docker; the synonym case is intentional."
+    },
+    {
+      "jobId": 5,
+      "relevant": [
+        15,
+        18,
+        20
+      ],
+      "note": "J02: Frontend evidence: React/ReactJS, TypeScript, JavaScript, CSS, and accessibility where documented."
+    },
+    {
+      "jobId": 6,
+      "relevant": [
+        16
+      ],
+      "note": "J03: ML evidence: Python, PyTorch, scikit-learn, ML pipelines, and model evaluation."
+    },
+    {
+      "jobId": 7,
+      "relevant": [
+        17
+      ],
+      "note": "J04: DevOps evidence: Linux, Docker, Kubernetes, CI/CD, and Terraform."
+    },
+    {
+      "jobId": 8,
+      "relevant": [
+        24,
+        18,
+        19
+      ],
+      "note": "J05: Applied exactly the guide's 60% evidence threshold to six requirements (at least four evidenced). C01 and C06 demonstrate five of six; they are backend-oriented and do not claim React experience. This is a useful limitation of a percentage-only rubric and should be retained transparently."
+    }
+  ]
+}

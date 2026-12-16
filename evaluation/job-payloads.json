@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Backend Developer",
+    "description": "Build and maintain backend services, design reliable APIs, and work with persistent data stores and containerized development environments. Candidates should demonstrate practical implementation evidence rather than only listing technologies.",
+    "required_skills": [
+      "Node.js",
+      "PostgreSQL",
+      "REST APIs",
+      "Docker",
+      "Redis"
+    ]
+  },
+  {
+    "title": "Frontend Engineer",
+    "description": "Build accessible and responsive browser interfaces using component-based UI development. Demonstrate reusable components, typed application code, browser fundamentals, and styling.",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "CSS",
+      "Accessibility"
+    ]
+  },
+  {
+    "title": "Machine Learning Engineer",
+    "description": "Develop reproducible machine-learning workflows, train and compare models, prepare features, and evaluate model quality using appropriate metrics.",
+    "required_skills": [
+      "Python",
+      "PyTorch",
+      "scikit-learn",
+      "ML pipelines",
+      "model evaluation"
+    ]
+  },
+  {
+    "title": "DevOps Engineer",
+    "description": "Automate infrastructure and deployments, operate containerized workloads, and maintain reliable Linux-based delivery pipelines.",
+    "required_skills": [
+      "Linux",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "Terraform"
+    ]
+  },
+  {
+    "title": "Full-Stack Engineer",
+    "description": "Deliver application features across a browser frontend and backend services, including API design, persistent storage, typed application code, and repeatable containerized development.",
+    "required_skills": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "REST APIs",
+      "TypeScript",
+      "Docker"
+    ]
+  }
+]
