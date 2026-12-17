@@ -78,6 +78,7 @@
 
 ### Extraction check (resumes 15–24; C01 re-uploaded as 24)
 | Candidate | Resume id | Skills | Projects | Experience |
+|---|---|---|---|---|
 |    C01    |     24    |   10   |     2    |      2     |
 |    C02    |     15    |   10   |     2    |      2     |
 |    C03    |     16    |   10   |     2    |      2     |
@@ -118,6 +119,7 @@
 - **Setup:** 10 fictional resumes, 5 jobs, labels frozen in a commit before any ranking (`evaluation/labels.json`); predictions committed before the run. Embeddings: per-requirement best-match similarity averaged across requirements. Keyword: count of required skills found literally (case-insensitive substring) in the resume text. Scores equal to 6 decimals are treated as tied and reported as a range (worst case - best case) instead of being broken by resume id.
 
 |        Method       |     Hit@1     | Hit@3 |      MRR      | Jobs with tie ambiguity |
+|---|---|---|---|---|
 |      Embeddings     | 0.400 - 1.000 | 1.000 | 0.700 - 1.000 |            3            |
 |   Keyword baseline  | 0.400 - 1.000 | 1.000 | 0.700 - 1.000 |            3            |
 | Chance (calculated) |      0.22     | 0.545 |      0.439    |                         |
@@ -215,6 +217,7 @@ Run on <18th November, 2026>: **10 of 10 passed** on the first run (12.68s total
 Limits under test: 128 MB memory with no swap, 0.5 CPU, 50 PIDs, no network, read-only root filesystem and bind mount, all capabilities dropped, output capped at 10,000 chars.
 
 |           Test            |            Expected             |Result|  Time   |
+|---|---|---|---|
 |    Normal program (sum)   |          ok, output `5`         | pass | 1193 ms |
 |       Multi-line output   |     `a\nb` (CRLF normalised)    | pass | 815 ms  |
 |       Crash (`1/0`)       | runtime_error, not wrong answer | pass | 337 ms  |
@@ -246,6 +249,7 @@ Limits under test: 128 MB memory with no swap, 0.5 CPU, 50 PIDs, no network, rea
 **Setup:** Lenovo Yoga Slim 7 14IMH9, Intel Core Ultra 7 155H, 16 cores (22 logical processors), 32 GB RAM (31.4 GB detected); Docker Desktop (WSL2); API, execution worker and Redis (container) on the same machine; Postgres on Supabase (ap-south-1), pool max 5 per process; each sandbox container capped at 0.5 CPU / 128 MB; problem 1 (sum of two numbers); client polls every 250 ms; rate limit raised to 1000/min for the test. **One run per setting (n = 1).**
 
 | Worker concurrency | Wall time | Throughput | Peak queue waiting* | Enqueue p50 / p95 | Verdict p50 / p95 | Accepted |
+|---|---|---|---|---|---|---|
 |         1          |   28.6 s  |    1.75/s  |         49          |   1383 / 1684 ms  |  12862 / 27929 ms |   50/50  |
 |         2          |   13.3 s  |    3.76/s  |         48          |   2239 / 2831 ms  |  8266 / 12991 ms  |   50/50  |
 |         4          |    9.1 s  |    5.47/s  |         46          |   2146 / 2622 ms  |  6098 / 8900 ms   |   50/50  |
